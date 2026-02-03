@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Confessions - G2 Travel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0891b2;
+            --primary-dark: #0e7490;
+            --secondary: #f97316;
+            --accent: #06b6d4;
+            --bg-gradient-start: #0c4a6e;
+            --bg-gradient-end: #164e63;
+            --text-light: #f0fdfa;
+            --text-muted: #99f6e4;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        /* Background decorations */
+        .bg-decoration {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-decoration.one {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -100px;
+        }
+
+        .bg-decoration.two {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.1) 0%, transparent 70%);
+        }
+
+        .bg-decoration.three {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 2rem 10rem 2rem; /* Extra bottom padding for navigation */
+        }
+
+        /* Slides */
+        .slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide.slide-right {
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        .slide.slide-left {
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        /* Start Screen */
+        .logo-container {
+            margin-bottom: 1rem;
+        }
+
+        .plane-icon {
+            font-size: 4rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        h1.main-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .company-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .company-badge span {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.25rem 3rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #ea580c 100%);
+            color: white;
+            box-shadow: 0 10px 40px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(249, 115, 22, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            color: var(--text-light);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+        }
+
+        /* Prompt Slides */
+        .prompt-number {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .prompt-icon {
+            font-size: clamp(3.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .prompt-text {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 600;
+            max-width: 800px;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Timer */
+        .timer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .timer-display {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-light);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .timer-display.warning {
+            color: var(--secondary);
+            animation: timerPulse 0.5s ease-in-out infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer-progress {
+            width: 200px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .timer-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            border-radius: 10px;
+            transition: width 1s linear;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .timer-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-light);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .timer-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .dot:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Voting Screen */
+        .voting-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .voting-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .voting-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1000px;
+            margin-bottom: 2rem;
+        }
+
+        .voting-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .voting-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.2);
+        }
+
+        .voting-card.winner {
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.25);
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.4);
+            transform: scale(1.05);
+            animation: winnerPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes winnerPulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.4); }
+            50% { box-shadow: 0 0 60px rgba(251, 191, 36, 0.6); }
+        }
+
+        .voting-card.winner .winner-badge {
+            display: flex;
+        }
+
+        .winner-badge {
+            display: none;
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.5);
+            animation: badgeBounce 0.5s ease-out;
+        }
+
+        @keyframes badgeBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .voting-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .voting-card-text {
+            font-size: 0.9rem;
+            line-height: 1.3;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .vote-input-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .vote-input {
+            width: 70px;
+            height: 45px;
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-light);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .vote-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .vote-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .vote-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Reveal Button */
+        .reveal-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-reveal {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #1a1a1a;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-reveal:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-reveal:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Drumroll overlay */
+        .drumroll-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .drumroll-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .drumroll-text {
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 800;
+            color: #fbbf24;
+            text-shadow: 0 0 50px rgba(251, 191, 36, 0.5);
+            animation: drumrollPulse 0.5s ease-in-out infinite;
+        }
+
+        .drumroll-label {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        @keyframes drumrollPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Winner announcement */
+        .winner-announcement {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .winner-announcement.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .winner-announcement-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: celebrate 1s ease-in-out infinite;
+        }
+
+        .winner-announcement-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 800;
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        .winner-announcement-category {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .winner-announcement-votes {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .winner-announcement-tie {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .btn-close-announcement {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            color: var(--text-light);
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-close-announcement:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+        }
+
+        /* End Screen */
+        .end-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .end-message {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .confetti {
+            font-size: 4rem;
+            animation: celebrate 1s ease-in-out infinite;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: rotate(-10deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.1); }
+        }
+
+        /* Keyboard hint */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 0.5rem;
+            right: 1.5rem;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            z-index: 50;
+        }
+
+        .key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            font-size: 0.75rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem 1rem 8rem 1rem;
+            }
+
+            .navigation {
+                bottom: 1.5rem;
+                gap: 0.75rem;
+            }
+
+            .nav-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .prompt-icon {
+                font-size: 3rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .prompt-text {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .timer-display {
+                font-size: 1.8rem;
+            }
+
+            .voting-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                max-height: 45vh;
+                overflow-y: auto;
+                padding: 0.5rem;
+            }
+
+            .voting-card {
+                padding: 1rem;
+            }
+
+            .voting-card-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .voting-card-text {
+                font-size: 0.8rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .vote-input {
+                width: 60px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .drumroll-text {
+                font-size: 6rem;
+            }
+
+            .keyboard-hint {
+                display: none;
+            }
+        }
+
+        /* Hide elements based on slide */
+        .hide-nav .navigation {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="bg-decoration one"></div>
+    <div class="bg-decoration two"></div>
+    <div class="bg-decoration three"></div>
+
+    <div class="container" id="app">
+        <!-- Slide 0: Start Screen -->
+        <div class="slide active" data-slide="0">
+            <div class="logo-container">
+                <div class="plane-icon">✈️</div>
+            </div>
+            <div class="company-badge">
+                <span>🌍 G2 Travel Team Meeting</span>
+            </div>
+            <h1 class="main-title">Travel Confessions</h1>
+            <p class="subtitle">Share your wildest travel stories!</p>
+            <button class="btn btn-primary" onclick="nextSlide()">
+                <span>Start</span>
+                <span>→</span>
+            </button>
+        </div>
+
+        <!-- Slide 1: Prompt 1 -->
+        <div class="slide" data-slide="1">
+            <p class="prompt-number">Confession 1 of 6</p>
+            <div class="prompt-icon">🧳</div>
+            <p class="prompt-text">"A time your luggage got lost, broken, or something embarrassing fell out"</p>
+            <div class="timer-container">
+                <div class="timer-display" id="timer-1">1:00</div>
+                <div class="timer-progress">
+                    <div class="timer-progress-bar" id="progress-1" style="width: 100%"></div>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="toggleTimer(1)" id="play-btn-1" title="Start/Pause">▶</button>
+                    <button class="timer-btn" onclick="resetTimer(1)" title="Reset">↺</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Prompt 2 -->
+        <div class="slide" data-slide="2">
+            <p class="prompt-number">Confession 2 of 6</p>
+            <div class="prompt-icon">🗣️</div>
+            <p class="prompt-text">"A moment you accidentally said something wrong in another language"</p>
+            <div class="timer-container">
+                <div class="timer-display" id="timer-2">1:00</div>
+                <div class="timer-progress">
+                    <div class="timer-progress-bar" id="progress-2" style="width: 100%"></div>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="toggleTimer(2)" id="play-btn-2" title="Start/Pause">▶</button>
+                    <button class="timer-btn" onclick="resetTimer(2)" title="Reset">↺</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Prompt 3 -->
+        <div class="slide" data-slide="3">
+            <p class="prompt-number">Confession 3 of 6</p>
+            <div class="prompt-icon">🍽️</div>
+            <p class="prompt-text">"The weirdest thing you've ever eaten while traveling"</p>
+            <div class="timer-container">
+                <div class="timer-display" id="timer-3">1:00</div>
+                <div class="timer-progress">
+                    <div class="timer-progress-bar" id="progress-3" style="width: 100%"></div>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="toggleTimer(3)" id="play-btn-3" title="Start/Pause">▶</button>
+                    <button class="timer-btn" onclick="resetTimer(3)" title="Reset">↺</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Prompt 4 -->
+        <div class="slide" data-slide="4">
+            <p class="prompt-number">Confession 4 of 6</p>
+            <div class="prompt-icon">😴</div>
+            <p class="prompt-text">"Your worst hotel, hostel, or Airbnb experience"</p>
+            <div class="timer-container">
+                <div class="timer-display" id="timer-4">1:00</div>
+                <div class="timer-progress">
+                    <div class="timer-progress-bar" id="progress-4" style="width: 100%"></div>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="toggleTimer(4)" id="play-btn-4" title="Start/Pause">▶</button>
+                    <button class="timer-btn" onclick="resetTimer(4)" title="Reset">↺</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Prompt 5 -->
+        <div class="slide" data-slide="5">
+            <p class="prompt-number">Confession 5 of 6</p>
+            <div class="prompt-icon">🚫</div>
+            <p class="prompt-text">"A time you missed a flight or ended up in the wrong place"</p>
+            <div class="timer-container">
+                <div class="timer-display" id="timer-5">1:00</div>
+                <div class="timer-progress">
+                    <div class="timer-progress-bar" id="progress-5" style="width: 100%"></div>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="toggleTimer(5)" id="play-btn-5" title="Start/Pause">▶</button>
+                    <button class="timer-btn" onclick="resetTimer(5)" title="Reset">↺</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Prompt 6 -->
+        <div class="slide" data-slide="6">
+            <p class="prompt-number">Confession 6 of 6</p>
+            <div class="prompt-icon">🎉</div>
+            <p class="prompt-text">"A trip that went completely wrong but ended up being amazing"</p>
+            <div class="timer-container">
+                <div class="timer-display" id="timer-6">1:00</div>
+                <div class="timer-progress">
+                    <div class="timer-progress-bar" id="progress-6" style="width: 100%"></div>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="toggleTimer(6)" id="play-btn-6" title="Start/Pause">▶</button>
+                    <button class="timer-btn" onclick="resetTimer(6)" title="Reset">↺</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Voting Screen -->
+        <div class="slide" data-slide="7">
+            <div class="plane-icon" style="font-size: 3rem; margin-bottom: 0.5rem;">🏆</div>
+            <h2 class="voting-title">Vote for the Best Travel Confession!</h2>
+            <p class="voting-subtitle">Count the raised hands and enter the votes</p>
+            <div class="voting-grid">
+                <div class="voting-card" data-category="1">
+                    <div class="winner-badge">👑</div>
+                    <div class="voting-card-icon">🧳</div>
+                    <p class="voting-card-text">Lost/Broken Luggage</p>
+                    <div class="vote-input-container">
+                        <input type="number" class="vote-input" id="votes-1" min="0" placeholder="0" onclick="event.stopPropagation()">
+                        <span class="vote-label">votes</span>
+                    </div>
+                </div>
+                <div class="voting-card" data-category="2">
+                    <div class="winner-badge">👑</div>
+                    <div class="voting-card-icon">🗣️</div>
+                    <p class="voting-card-text">Language Mishap</p>
+                    <div class="vote-input-container">
+                        <input type="number" class="vote-input" id="votes-2" min="0" placeholder="0" onclick="event.stopPropagation()">
+                        <span class="vote-label">votes</span>
+                    </div>
+                </div>
+                <div class="voting-card" data-category="3">
+                    <div class="winner-badge">👑</div>
+                    <div class="voting-card-icon">🍽️</div>
+                    <p class="voting-card-text">Weird Food</p>
+                    <div class="vote-input-container">
+                        <input type="number" class="vote-input" id="votes-3" min="0" placeholder="0" onclick="event.stopPropagation()">
+                        <span class="vote-label">votes</span>
+                    </div>
+                </div>
+                <div class="voting-card" data-category="4">
+                    <div class="winner-badge">👑</div>
+                    <div class="voting-card-icon">😴</div>
+                    <p class="voting-card-text">Worst Accommodation</p>
+                    <div class="vote-input-container">
+                        <input type="number" class="vote-input" id="votes-4" min="0" placeholder="0" onclick="event.stopPropagation()">
+                        <span class="vote-label">votes</span>
+                    </div>
+                </div>
+                <div class="voting-card" data-category="5">
+                    <div class="winner-badge">👑</div>
+                    <div class="voting-card-icon">🚫</div>
+                    <p class="voting-card-text">Missed Flight/Wrong Place</p>
+                    <div class="vote-input-container">
+                        <input type="number" class="vote-input" id="votes-5" min="0" placeholder="0" onclick="event.stopPropagation()">
+                        <span class="vote-label">votes</span>
+                    </div>
+                </div>
+                <div class="voting-card" data-category="6">
+                    <div class="winner-badge">👑</div>
+                    <div class="voting-card-icon">🎉</div>
+                    <p class="voting-card-text">Wrong but Amazing</p>
+                    <div class="vote-input-container">
+                        <input type="number" class="vote-input" id="votes-6" min="0" placeholder="0" onclick="event.stopPropagation()">
+                        <span class="vote-label">votes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal-container">
+                <button class="btn-reveal" onclick="revealWinner()">
+                    🥁 Reveal Winner!
+                </button>
+            </div>
+        </div>
+
+        <!-- Drumroll Overlay -->
+        <div class="drumroll-overlay" id="drumroll-overlay">
+            <div class="drumroll-text" id="drumroll-count">3</div>
+            <div class="drumroll-label">Get ready...</div>
+        </div>
+
+        <!-- Winner Announcement Overlay -->
+        <div class="winner-announcement" id="winner-announcement">
+            <div class="winner-announcement-icon" id="winner-icon">🏆</div>
+            <div class="winner-announcement-title">And the winner is...</div>
+            <div class="winner-announcement-category" id="winner-category"></div>
+            <div class="winner-announcement-votes" id="winner-votes"></div>
+            <div class="winner-announcement-tie" id="winner-tie"></div>
+            <button class="btn-close-announcement" onclick="closeAnnouncement()">Continue</button>
+        </div>
+
+        <!-- Slide 8: End Screen -->
+        <div class="slide" data-slide="8">
+            <div class="confetti">🎊</div>
+            <h2 class="end-title">Thanks for sharing!</h2>
+            <p class="end-message">Every trip has a story worth telling ✨</p>
+            <div class="company-badge" style="margin-bottom: 2rem;">
+                <span>🌍 G2 Travel • Safe travels everyone!</span>
+            </div>
+            <button class="btn btn-secondary" onclick="startOver()">
+                <span>↺</span>
+                <span>Start Over</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navigation" id="navigation">
+        <button class="nav-btn" id="prev-btn" onclick="prevSlide()" disabled>←</button>
+        <div class="progress-dots" id="progress-dots"></div>
+        <button class="nav-btn" id="next-btn" onclick="nextSlide()">→</button>
+    </nav>
+
+    <!-- Keyboard hint -->
+    <div class="keyboard-hint">
+        <span class="key">←</span>
+        <span class="key">→</span>
+        <span>to navigate</span>
+        <span class="key">Space</span>
+        <span>timer</span>
+    </div>
+
+    <script>
+        // State
+        let currentSlide = 0;
+        const totalSlides = 9; // 0-8
+        const promptSlides = [1, 2, 3, 4, 5, 6]; // Slides with timers
+
+        // Timer state for each prompt
+        const timers = {};
+        promptSlides.forEach(i => {
+            timers[i] = {
+                time: 60,
+                interval: null,
+                running: false
+            };
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createProgressDots();
+            updateNavigation();
+        });
+
+        // Create progress dots
+        function createProgressDots() {
+            const container = document.getElementById('progress-dots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(i);
+                container.appendChild(dot);
+            }
+        }
+
+        // Navigation functions
+        function goToSlide(index, direction = null) {
+            if (index < 0 || index >= totalSlides) return;
+
+            // Stop any running timer when leaving a prompt slide
+            if (promptSlides.includes(currentSlide) && timers[currentSlide].running) {
+                toggleTimer(currentSlide);
+            }
+
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlide].classList.remove('active', 'slide-left', 'slide-right');
+
+            // Determine animation direction
+            const animClass = direction || (index > currentSlide ? 'slide-right' : 'slide-left');
+
+            currentSlide = index;
+            slides[currentSlide].classList.add('active', animClass);
+
+            updateNavigation();
+            updateProgressDots();
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1, 'slide-right');
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1, 'slide-left');
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const nav = document.getElementById('navigation');
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            // Hide navigation on start and end screens
+            if (currentSlide === 0 || currentSlide === totalSlides - 1) {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+            }
+        }
+
+        function updateProgressDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        // Timer functions
+        function toggleTimer(slideNum) {
+            const timer = timers[slideNum];
+            const playBtn = document.getElementById(`play-btn-${slideNum}`);
+
+            if (timer.running) {
+                // Pause
+                clearInterval(timer.interval);
+                timer.running = false;
+                playBtn.textContent = '▶';
+                playBtn.classList.remove('active');
+            } else {
+                // Start
+                timer.running = true;
+                playBtn.textContent = '⏸';
+                playBtn.classList.add('active');
+
+                timer.interval = setInterval(() => {
+                    timer.time--;
+                    updateTimerDisplay(slideNum);
+
+                    if (timer.time <= 0) {
+                        clearInterval(timer.interval);
+                        timer.running = false;
+                        playBtn.textContent = '▶';
+                        playBtn.classList.remove('active');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer(slideNum) {
+            const timer = timers[slideNum];
+            const playBtn = document.getElementById(`play-btn-${slideNum}`);
+
+            if (timer.interval) {
+                clearInterval(timer.interval);
+            }
+
+            timer.time = 60;
+            timer.running = false;
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('active');
+            updateTimerDisplay(slideNum);
+        }
+
+        function updateTimerDisplay(slideNum) {
+            const timer = timers[slideNum];
+            const display = document.getElementById(`timer-${slideNum}`);
+            const progress = document.getElementById(`progress-${slideNum}`);
+
+            const minutes = Math.floor(timer.time / 60);
+            const seconds = timer.time % 60;
+            display.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            // Update progress bar
+            const percentage = (timer.time / 60) * 100;
+            progress.style.width = `${percentage}%`;
+
+            // Warning state when under 10 seconds
+            if (timer.time <= 10 && timer.time > 0) {
+                display.classList.add('warning');
+            } else {
+                display.classList.remove('warning');
+            }
+        }
+
+        // Voting categories data
+        const categories = {
+            1: { icon: '🧳', name: 'Lost/Broken Luggage' },
+            2: { icon: '🗣️', name: 'Language Mishap' },
+            3: { icon: '🍽️', name: 'Weird Food' },
+            4: { icon: '😴', name: 'Worst Accommodation' },
+            5: { icon: '🚫', name: 'Missed Flight/Wrong Place' },
+            6: { icon: '🎉', name: 'Wrong but Amazing' }
+        };
+
+        // Reveal winner with drumroll
+        function revealWinner() {
+            // Collect votes
+            const votes = {};
+            let hasVotes = false;
+
+            for (let i = 1; i <= 6; i++) {
+                const input = document.getElementById(`votes-${i}`);
+                votes[i] = parseInt(input.value) || 0;
+                if (votes[i] > 0) hasVotes = true;
+            }
+
+            if (!hasVotes) {
+                alert('Please enter at least one vote!');
+                return;
+            }
+
+            // Find max votes and winners
+            const maxVotes = Math.max(...Object.values(votes));
+            const winners = Object.keys(votes).filter(k => votes[k] === maxVotes);
+
+            // Start drumroll
+            const overlay = document.getElementById('drumroll-overlay');
+            const countEl = document.getElementById('drumroll-count');
+            overlay.classList.add('active');
+
+            let count = 3;
+            countEl.textContent = count;
+
+            const countdownInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countEl.textContent = count;
+                } else {
+                    clearInterval(countdownInterval);
+                    overlay.classList.remove('active');
+                    showWinner(winners, maxVotes);
+                }
+            }, 800);
+        }
+
+        // Show winner announcement
+        function showWinner(winners, maxVotes) {
+            const announcement = document.getElementById('winner-announcement');
+            const iconEl = document.getElementById('winner-icon');
+            const categoryEl = document.getElementById('winner-category');
+            const votesEl = document.getElementById('winner-votes');
+            const tieEl = document.getElementById('winner-tie');
+
+            // Clear previous winner highlights
+            document.querySelectorAll('.voting-card').forEach(card => {
+                card.classList.remove('winner');
+            });
+
+            if (winners.length === 1) {
+                // Single winner
+                const winner = winners[0];
+                iconEl.textContent = categories[winner].icon;
+                categoryEl.textContent = categories[winner].name;
+                votesEl.textContent = `with ${maxVotes} vote${maxVotes !== 1 ? 's' : ''}!`;
+                tieEl.textContent = '';
+
+                // Highlight winner card
+                document.querySelector(`[data-category="${winner}"]`).classList.add('winner');
+            } else {
+                // Tie
+                iconEl.textContent = '🤝';
+                const winnerNames = winners.map(w => categories[w].name).join(' & ');
+                categoryEl.textContent = winnerNames;
+                votesEl.textContent = `with ${maxVotes} vote${maxVotes !== 1 ? 's' : ''} each!`;
+                tieEl.textContent = "It's a tie!";
+
+                // Highlight all winner cards
+                winners.forEach(w => {
+                    document.querySelector(`[data-category="${w}"]`).classList.add('winner');
+                });
+            }
+
+            announcement.classList.add('active');
+        }
+
+        // Close announcement
+        function closeAnnouncement() {
+            document.getElementById('winner-announcement').classList.remove('active');
+        }
+
+        // Reset voting (for starting over)
+        function resetVoting() {
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById(`votes-${i}`).value = '';
+            }
+            document.querySelectorAll('.voting-card').forEach(card => {
+                card.classList.remove('winner');
+            });
+        }
+
+        // Start over - reset everything
+        function startOver() {
+            resetVoting();
+            // Reset all timers
+            promptSlides.forEach(i => resetTimer(i));
+            goToSlide(0);
+        }
+
+        // Keyboard navigation - capture at window level for reliability
+        window.addEventListener('keydown', (e) => {
+            // Ignore if user is typing in an input
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            switch(e.key) {
+                case 'ArrowRight':
+                case 'PageDown':
+                    e.preventDefault();
+                    if (currentSlide < totalSlides - 1) nextSlide();
+                    break;
+                case 'ArrowLeft':
+                case 'PageUp':
+                    e.preventDefault();
+                    if (currentSlide > 0) prevSlide();
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    if (promptSlides.includes(currentSlide)) {
+                        toggleTimer(currentSlide);
+                    }
+                    break;
+                case 'r':
+                case 'R':
+                    if (promptSlides.includes(currentSlide)) {
+                        resetTimer(currentSlide);
+                    }
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    goToSlide(0);
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    goToSlide(totalSlides - 1);
+                    break;
+                case 'Escape':
+                    // Close announcement if open
+                    const announcement = document.getElementById('winner-announcement');
+                    if (announcement.classList.contains('active')) {
+                        closeAnnouncement();
+                    }
+                    break;
+            }
+        });
+    </script>
+</body>
+</html>
