@@ -812,7 +812,7 @@
             <div class="prompt-icon">🧳</div>
             <p class="prompt-text">"A time your luggage got lost, broken, or something embarrassing fell out"</p>
             <div class="timer-container">
-                <div class="timer-display" id="timer-1">1:00</div>
+                <div class="timer-display" id="timer-1">2:00</div>
                 <div class="timer-progress">
                     <div class="timer-progress-bar" id="progress-1" style="width: 100%"></div>
                 </div>
@@ -829,7 +829,7 @@
             <div class="prompt-icon">🗣️</div>
             <p class="prompt-text">"A moment you accidentally said something wrong in another language"</p>
             <div class="timer-container">
-                <div class="timer-display" id="timer-2">1:00</div>
+                <div class="timer-display" id="timer-2">2:00</div>
                 <div class="timer-progress">
                     <div class="timer-progress-bar" id="progress-2" style="width: 100%"></div>
                 </div>
@@ -846,7 +846,7 @@
             <div class="prompt-icon">🍽️</div>
             <p class="prompt-text">"The weirdest thing you've ever eaten while traveling"</p>
             <div class="timer-container">
-                <div class="timer-display" id="timer-3">1:00</div>
+                <div class="timer-display" id="timer-3">2:00</div>
                 <div class="timer-progress">
                     <div class="timer-progress-bar" id="progress-3" style="width: 100%"></div>
                 </div>
@@ -863,7 +863,7 @@
             <div class="prompt-icon">😴</div>
             <p class="prompt-text">"Your worst hotel, hostel, or Airbnb experience"</p>
             <div class="timer-container">
-                <div class="timer-display" id="timer-4">1:00</div>
+                <div class="timer-display" id="timer-4">2:00</div>
                 <div class="timer-progress">
                     <div class="timer-progress-bar" id="progress-4" style="width: 100%"></div>
                 </div>
@@ -880,7 +880,7 @@
             <div class="prompt-icon">🚫</div>
             <p class="prompt-text">"A time you missed a flight or ended up in the wrong place"</p>
             <div class="timer-container">
-                <div class="timer-display" id="timer-5">1:00</div>
+                <div class="timer-display" id="timer-5">2:00</div>
                 <div class="timer-progress">
                     <div class="timer-progress-bar" id="progress-5" style="width: 100%"></div>
                 </div>
@@ -897,7 +897,7 @@
             <div class="prompt-icon">🎉</div>
             <p class="prompt-text">"A trip that went completely wrong but ended up being amazing"</p>
             <div class="timer-container">
-                <div class="timer-display" id="timer-6">1:00</div>
+                <div class="timer-display" id="timer-6">2:00</div>
                 <div class="timer-progress">
                     <div class="timer-progress-bar" id="progress-6" style="width: 100%"></div>
                 </div>
@@ -1033,7 +1033,7 @@
         const timers = {};
         promptSlides.forEach(i => {
             timers[i] = {
-                time: 60,
+                time: 120,
                 interval: null,
                 running: false
             };
@@ -1148,7 +1148,7 @@
                 clearInterval(timer.interval);
             }
 
-            timer.time = 60;
+            timer.time = 120;
             timer.running = false;
             playBtn.textContent = '▶';
             playBtn.classList.remove('active');
@@ -1165,7 +1165,7 @@
             display.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
 
             // Update progress bar
-            const percentage = (timer.time / 60) * 100;
+            const percentage = (timer.time / 120) * 100;
             progress.style.width = `${percentage}%`;
 
             // Warning state when under 10 seconds
